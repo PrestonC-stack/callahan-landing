@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Callahan Auto & Diesel – Fleet & Government Landing</title>
+
+  <!-- React + Babel (client-side) -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { margin: 0; padding: 0; background: black; }
+  </style>
+</head>
+
+<body class="bg-black text-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const MAIN_LOGO = "./main-logo.jpg";        // Upload to repo
+    const FIRE_LOGO = "./fire-logo.jpg";        // Upload to repo
+    const STEEL_BG = "./steel-bg.jpg";          // Upload to repo
+
+    function FederalContractorStrip() {
+      return (
+        <div className="mt-6 flex flex-col items-center space-y-4">
+
+          {/* Federal Contractor Badge */}
+          <div className="bg-blue-900/80 border border-blue-400 px-6 py-2 rounded-full text-blue-100 text-sm tracking-wider shadow-lg flex items-center space-x-2">
+            <span>✔</span>
+            <span className="font-semibold">
+              Registered Federal Contractor · UEI: DMBMPEG33FS7 · CAGE: 8GXH5
+            </span>
+          </div>
+
+          {/* Clean Seal Row */}
+          <div className="flex items-center justify-center space-x-8 opacity-90">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/US-GeneralServicesAdministration-Seal.svg/1200px-US-GeneralServicesAdministration-Seal.svg.png" className="h-12 w-12" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/US-DeptOfDefense-Seal.svg/1200px-US-DeptOfDefense-Seal.svg.png" className="h-12 w-12" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Seal_of_the_United_States_Department_of_Agriculture.svg/1200px-Seal_of_the_United_States_Department_of_Agriculture.svg.png" className="h-12 w-12" />
+          </div>
+        </div>
+      );
+    }
+
+    function CallahanLandingPage() {
+      return (
+        <div className="bg-black text-white">
+
+          {/* HERO SECTION */}
+          <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+
+            {/* Dark Steel Plate Background */}
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-40"
+              style={{ backgroundImage: `url(${STEEL_BG})` }}
+            />
+
+            {/* Gradient Fade */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black" />
+
+            {/* MAIN CONTENT */}
+            <div className="relative z-10 max-w-5xl mx-auto text-center px-4 py-16">
+              <img src={MAIN_LOGO} className="h-28 mx-auto mb-4 bg-black/40 p-2 rounded shadow-xl" />
+
+              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
+                Callahan Auto & Diesel
+              </h1>
+
+              <FederalContractorStrip />
+
+              <p className="mt-6 text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                Arizona's Premier Fleet, Diesel & Heavy Equipment Partner
+              </p>
+              <p className="mt-2 text-lg text-gray-400 max-w-xl mx-auto">
+                ADOT–Awarded Vendor • Mobile Fleet Service • Heavy-Duty Specialists
+              </p>
+
+              <div className="mt-10 flex justify-center gap-4">
+                <button className="px-10 py-4 bg-red-600 hover:bg-red-700 rounded-xl text-lg font-semibold shadow-xl">
+                  Download Capability PDF
+                </button>
+                <button className="px-10 py-4 border border-gray-500 hover:border-red-400 rounded-xl text-lg font-semibold text-gray-200">
+                  Schedule a Call
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      );
+    }
+
+    ReactDOM.render(<CallahanLandingPage />, document.getElementById("root"));
+
+  </script>
+</body>
+</html>
